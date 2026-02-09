@@ -1,19 +1,18 @@
 package org.alexander.task;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class ArgsParser {
-    private String outputIntName = "integers.txt";
-    private String outputStringName = "strings.txt";
-    private String outputFloatName = "floats.txt";
+    private final String outputIntName = "integers.txt";
+    private final String outputStringName = "strings.txt";
+    private final String outputFloatName = "floats.txt";
     private String outputPath = ".";
     private String prefix = "";
     private boolean append = false;
     private boolean shortStat = false;
     private boolean fullStat = false;
-    private List<String> txtList = new ArrayList<>();
+    private final List<String> txtList = new ArrayList<>();
 
     public String getOutputIntName() {
         return outputIntName;
@@ -52,16 +51,24 @@ public class ArgsParser {
     }
 
     public void parse(String[] args) {
-        for (String arg : args) {
+        for (int i = 0; i < args.length; i++) {
+            String arg = args[i];
+
             if (arg.endsWith(".txt")) {
                 txtList.add(arg);
             } else {
                 switch (arg) {
                     case "-p":
-                        prefix = Arrays.asList(args).get(Arrays.asList(args).indexOf("-p") + 1);
+                        if (i + 1 < args.length) {
+                            prefix = args[i + 1];
+                            i++;
+                        }
                         break;
                     case "-o":
-                        outputPath = Arrays.asList(args).get(Arrays.asList(args).indexOf("-o") + 1);
+                        if (i + 1 < args.length) {
+                            outputPath = args[i + 1];
+                            i++;
+                        }
                         break;
                     case "-a":
                         append = true;
@@ -71,6 +78,9 @@ public class ArgsParser {
                         break;
                     case "-f":
                         fullStat = true;
+                        break;
+                    default:
+                        System.out.println("unknown command. need to add txt file to filter");
                         break;
                 }
             }

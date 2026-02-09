@@ -33,75 +33,55 @@ public class Statistics {
     }
 
     public void fullStat(ArgsParser parser) {
-        int maxInt = intStatList.stream()
-                .max(Integer::compareTo)
-                .orElse(0);
-        int minInt = intStatList.stream()
-                .min(Integer::compareTo)
-                .orElse(0);
-        int averageInt = (int) intStatList.stream()
-                .mapToInt(Integer::intValue)
-                .average()
-                .orElse(0);
-
-        long sumInteger = longStatList.stream()
-                .mapToLong(Long::longValue)
-                .sum() + intStatList.stream()
-                .reduce(0, Integer::sum);
-        ;
-        long maxLong = longStatList.stream()
-                .reduce(Long.MIN_VALUE, Long::max);
-        long minLong = longStatList.stream()
-                .reduce(Long.MAX_VALUE, Long::min);
-        long averageLong = (long) longStatList.stream()
-                .mapToLong(Long::longValue)
-                .average()
-                .orElse(0);
-
-        long maxInteger;
-        if (maxLong > maxInt) {
-            maxInteger = maxLong;
-        } else {
-            maxInteger = maxInt;
-        }
-
-        long minInteger;
-        if (minLong < minInt) {
-            minInteger = minLong;
-        } else {
-            minInteger = minInt;
-        }
-
-        double averageInteger = (double) (averageLong + averageInt) / (longStatList.size() + intStatList.size());
-
-        double sumFloat = doubleStatList.stream()
-                .mapToDouble(Double::doubleValue)
-                .sum();
-        double maxFloat = doubleStatList.stream()
-                .reduce(Double.MIN_VALUE, Double::max);
-        double minFloat = doubleStatList.stream()
-                .reduce(Double.MAX_VALUE, Double::min);
-        double averageFloat = doubleStatList.stream()
-                .mapToDouble(Double::doubleValue) // Преобразуем Float -> double
-                .average()                       // Вычисляем среднее
-                .orElse(0.0);
-
-        String longestStr = stringStatList.stream()
-                .max(Comparator.comparingInt(String::length))
-                .orElse("Ничего не найдено. Возможно, список пуст");
-        String shortestStr = stringStatList.stream()
-                .min(Comparator.comparingInt(String::length))
-                .orElse("Ничего не найдено. Возможно, список пуст");
-
         shortStat(parser);
-        System.out.println("Integer" + "\n" + "int max = " + maxInteger + "\n" +
-                "int min = " + minInteger + "\n" + "int sum = " + sumInteger + "\n" +
-                "int average = " + averageInteger + "\n" + "-----------");
-        System.out.println("Float" + "\n" + "float max = " + maxFloat + "\n" +
-                "float min = " + minFloat + "\n" + "float sum = " + sumFloat +
-                "\n" + "float average = " + averageFloat + "\n" + "-----------");
-        System.out.println("String" + "\n" + "string max = " + longestStr +
-                "(" + longestStr.length() + ")" + "\n" + "string min = " +
-                shortestStr + "(" + shortestStr.length() + ")");
+
+        if (!intStatList.isEmpty() || !longStatList.isEmpty()) {
+            List<Long> allIntegers = new ArrayList<>();
+            intStatList.forEach(i -> allIntegers.add((long) i));
+            allIntegers.addAll(longStatList);
+
+            long maxInteger = allIntegers.stream().max(Long::compareTo).get();
+            long minInteger = allIntegers.stream().min(Long::compareTo).get();
+            long sumInteger = allIntegers.stream().mapToLong(Long::longValue).sum();
+            double averageInteger = allIntegers.stream().mapToLong(Long::longValue).average().getAsDouble();
+            System.out.println("Integer" + "\n" + "int max = " + maxInteger + "\n" +
+                    "int min = " + minInteger + "\n" + "int sum = " + sumInteger + "\n" +
+                    "int average = " + averageInteger + "\n" + "-----------");
+        } else {
+            System.out.println("no data for integers");
+        }
+
+        if (!doubleStatList.isEmpty()) {
+            double sumFloat = doubleStatList.stream()
+                    .mapToDouble(Double::doubleValue)
+                    .sum();
+            double maxFloat = doubleStatList.stream()
+                    .reduce(Double.MIN_VALUE, Double::max);
+            double minFloat = doubleStatList.stream()
+                    .reduce(Double.MAX_VALUE, Double::min);
+            double averageFloat = doubleStatList.stream()
+                    .mapToDouble(Double::doubleValue)
+                    .average()
+                    .orElse(0.0);
+            System.out.println("Float" + "\n" + "float max = " + maxFloat + "\n" +
+                    "float min = " + minFloat + "\n" + "float sum = " + sumFloat +
+                    "\n" + "float average = " + averageFloat + "\n" + "-----------");
+        } else {
+            System.out.println("no data for floats");
+        }
+
+        if (!stringStatList.isEmpty()) {
+            String longestStr = stringStatList.stream()
+                    .max(Comparator.comparingInt(String::length))
+                    .orElse("no data for string");
+            String shortestStr = stringStatList.stream()
+                    .min(Comparator.comparingInt(String::length))
+                    .orElse("no data for string");
+            System.out.println("String" + "\n" + "string max = " + longestStr +
+                    "(" + longestStr.length() + ")" + "\n" + "string min = " +
+                    shortestStr + "(" + shortestStr.length() + ")");
+        } else {
+            System.out.println("no data for string");
+        }
     }
 }

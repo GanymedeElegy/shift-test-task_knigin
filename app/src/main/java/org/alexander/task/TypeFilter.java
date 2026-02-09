@@ -10,19 +10,19 @@ public class TypeFilter {
 
         try {
             return Integer.parseInt(trimmed);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException ignored) {
 
         }
 
         try {
             return Long.parseLong(trimmed);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException ignored) {
 
         }
 
         try {
             return Double.parseDouble(trimmed);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException ignored) {
 
         }
 
